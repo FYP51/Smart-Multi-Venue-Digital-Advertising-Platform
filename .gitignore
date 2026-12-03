@@ -1,0 +1,42 @@
+# ---- secrets ----
+.env
+.env.local
+.env.*.local
+edge-client/config.json
+
+# ---- node / next.js ----
+node_modules/
+.next/
+out/
+build/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+
+# ---- python ----
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ---- models, media, local data ----
+*.pt
+*.task
+*.joblib
+*.pkl
+edge-client/ads_cache/*
+!edge-client/ads_cache/.gitkeep
+*.db
+*.sqlite
+*.sqlite3
+ml/data/*
+!ml/data/.gitkeep
+
+# ---- os / editor ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

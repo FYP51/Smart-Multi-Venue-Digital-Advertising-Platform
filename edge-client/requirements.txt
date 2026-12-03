@@ -1,0 +1,7 @@
+ultralytics
+opencv-python
+mediapipe
+numpy
+python-vlc
+requests
+pytest
