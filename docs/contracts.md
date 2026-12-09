@@ -79,7 +79,7 @@ Exported by the portal's "Export for edge" button and read by the edge client.
     "duration_sec": 15,
     "category": "toys",
     "target_tag": "CHILD",
-    "importance_weight": 4
+    "importance_weight": 8
   }
 ]
 ```
@@ -90,7 +90,7 @@ Exported by the portal's "Export for edge" button and read by the edge client.
 | `file` | string | Path relative to `edge-client/` |
 | `category` | string | Lower-case, underscores, e.g. `fast_food` |
 | `target_tag` | `"CHILD"`, `"TEEN"`, `"ADULT"`, `"FAMILY"` | One value (ERD) |
-| `importance_weight` | int 1–5 | Higher plays first at Level 4 |
+| `importance_weight` | int 1–10 | Higher plays first at Level 4 and has a shorter cooldown: `base × (11 − weight) / 10` (SRDS Definitions) |
 
 Only ads with status `ACTIVE` are exported.
 

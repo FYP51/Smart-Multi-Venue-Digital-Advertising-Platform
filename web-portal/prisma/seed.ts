@@ -118,23 +118,27 @@ async function main() {
     file: string;
     category: string;
     target_tag: TargetTag;
-    importance_weight: number;
+    importance_weight: number; // 1 (low) to 10 (high)
   }> = [
-    { title: "ToyLand 50% Off", file: "toyland.mp4", category: "toys", target_tag: "CHILD", importance_weight: 4 },
-    { title: "Fruity Juice Box", file: "fruity_juice.mp4", category: "beverages", target_tag: "CHILD", importance_weight: 2 },
-    { title: "PixelPlay Gaming Zone", file: "pixelplay.mp4", category: "gaming", target_tag: "TEEN", importance_weight: 4 },
-    { title: "Stride Sneakers", file: "stride_sneakers.mp4", category: "fashion", target_tag: "TEEN", importance_weight: 3 },
-    { title: "Easy Home Loans", file: "easy_loans.mp4", category: "banking", target_tag: "ADULT", importance_weight: 5 },
-    { title: "Fun Park Family Pass", file: "fun_park.mp4", category: "entertainment", target_tag: "FAMILY", importance_weight: 4 },
-    { title: "Mega Burger Deal", file: "mega_burger.mp4", category: "fast_food", target_tag: "FAMILY", importance_weight: 3 },
-    { title: "Volt Energy Drink", file: "volt_energy.mp4", category: "energy_drink", target_tag: "TEEN", importance_weight: 2 },
+    { title: "ToyLand 50% Off", file: "toyland.mp4", category: "toys", target_tag: "CHILD", importance_weight: 8 },
+    { title: "Fruity Juice Box", file: "fruity_juice.mp4", category: "beverages", target_tag: "CHILD", importance_weight: 4 },
+    { title: "PixelPlay Gaming Zone", file: "pixelplay.mp4", category: "gaming", target_tag: "TEEN", importance_weight: 8 },
+    { title: "Stride Sneakers", file: "stride_sneakers.mp4", category: "fashion", target_tag: "TEEN", importance_weight: 6 },
+    { title: "Easy Home Loans", file: "easy_loans.mp4", category: "banking", target_tag: "ADULT", importance_weight: 10 },
+    { title: "Fun Park Family Pass", file: "fun_park.mp4", category: "entertainment", target_tag: "FAMILY", importance_weight: 8 },
+    { title: "Mega Burger Deal", file: "mega_burger.mp4", category: "fast_food", target_tag: "FAMILY", importance_weight: 6 },
+    { title: "Volt Energy Drink", file: "volt_energy.mp4", category: "energy_drink", target_tag: "TEEN", importance_weight: 4 },
   ];
 
   const adIds: Record<string, number> = {};
   for (const a of sampleAds) {
-    const ad =
-      (await prisma.ad.findFirst({ where: { library_id: library.library_id, title: a.title } })) ??
-      (await prisma.ad.create({
+    const existing = await prisma.ad.findFirst({ where: { library_id: library.library_id, title: a.title } });
+    const ad = existing
+      ? await prisma.ad.update({
+          where: { ad_id: existing.ad_id },
+          data: { importance_weight: a.importance_weight }, // keep weights in step with this file
+        })
+      : await prisma.ad.create({
         data: {
           library_id: library.library_id,
           title: a.title,
@@ -144,7 +148,7 @@ async function main() {
           target_tag: a.target_tag,
           importance_weight: a.importance_weight,
         },
-      }));
+      });
     adIds[a.title] = ad.ad_id;
   }
 
