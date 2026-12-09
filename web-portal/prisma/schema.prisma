@@ -200,7 +200,7 @@ model Ad {
   duration_sec      Int
   category          String       @db.VarChar(60)
   target_tag        TargetTag
-  importance_weight Int          @default(3) // 1 (low) to 5 (high)
+  importance_weight Int          @default(3) // 1 (low) to 10 (high), SRDS Definitions
   status            RecordStatus @default(ACTIVE)
 
   library          AdLibrary             @relation(fields: [library_id], references: [library_id])
