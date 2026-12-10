@@ -47,7 +47,7 @@ The edge marks rows as synced only after `accepted: true`.
   "default_playlist": ["A-01", "A-02"],
   "ads": [
     { "ad_id": "A-07", "url": "https://…/a07.mp4", "category": "toys",
-      "target": ["child", "family"], "importance_weight": 8, "duration_s": 15 }
+      "target": ["CHILD", "FAMILY"], "importance_weight": 8, "duration_s": 15 }
   ]
 }
 ```
