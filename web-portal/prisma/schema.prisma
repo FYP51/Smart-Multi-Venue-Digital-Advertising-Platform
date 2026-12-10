@@ -1,0 +1,211 @@
+// Smart Multi-Venue Digital Advertising Platform: cloud database (PostgreSQL)
+// Module M5, 30% milestone.
+//
+// Tables and column names follow the ERD in the SRDS (Figure 5.4), so the code and
+// the report use the same names. Model names are PascalCase; @@map gives the
+// snake_case table name from the ERD.
+//
+// Included now (30%): company, user, audit_log, venue, venue_policy,
+// default_playlist_item, display_node, camera_zone, ad_library, ad.
+// Added later: campaign, campaign_ad, distribution, audience_count, playback_event,
+// dwell_result, node_log (60%: sync and campaigns); report, prediction_model,
+// benchmark, forecast (final).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------- enums ----------
+
+enum Role {
+  ADMIN
+  CM // Campaign Manager
+  ADVERTISER
+}
+
+// DELETED is used for soft delete (FR-1.3, FR-2.1): the row stays because campaigns,
+// events or logs may point to it, but it is hidden from every list.
+enum RecordStatus {
+  ACTIVE
+  DEACTIVATED
+  DELETED
+}
+
+enum PolicyRule {
+  ALLOW
+  BAN
+}
+
+enum NodeStatus {
+  ONLINE
+  OFFLINE
+  DEGRADED
+}
+
+enum TargetTag {
+  CHILD
+  TEEN
+  ADULT
+  FAMILY
+}
+
+// ---------- tenants and users ----------
+
+model Company {
+  company_id Int          @id @default(autoincrement())
+  name       String       @db.VarChar(120)
+  status     RecordStatus @default(ACTIVE)
+
+  users       User[]
+  venues      Venue[]
+  ad_libraries AdLibrary[]
+
+  @@map("company")
+}
+
+model User {
+  user_id         Int          @id @default(autoincrement())
+  // null only for platform Administrators, who manage every company (FR-1.5)
+  company_id      Int?
+  username        String       @unique @db.VarChar(60)
+  password_hash   String       @db.VarChar(100) // bcrypt hash, never plain text (SEC-2)
+  email           String       @unique @db.VarChar(120)
+  role            Role
+  status          RecordStatus @default(ACTIVE)
+  failed_attempts Int          @default(0) // reset to 0 after a successful login
+  locked_until    DateTime?    // set for 15 min after 5 failed attempts (SEC-11)
+
+  company          Company?    @relation(fields: [company_id], references: [company_id])
+  audit_logs       AuditLog[]
+  managed_libraries AdLibrary[]
+
+  @@index([company_id])
+  @@map("user")
+}
+
+model AuditLog {
+  log_id     Int      @id @default(autoincrement())
+  // null when a login fails for a username that does not exist
+  user_id    Int?
+  action     String   @db.VarChar(60) // e.g. LOGIN_SUCCESS, LOGIN_FAILED, USER_CREATED
+  details    String?  @db.Text
+  created_at DateTime @default(now())
+
+  user User? @relation(fields: [user_id], references: [user_id])
+
+  @@index([user_id])
+  @@index([created_at])
+  @@map("audit_log")
+}
+
+// ---------- venues and display nodes ----------
+
+model Venue {
+  venue_id       Int          @id @default(autoincrement())
+  company_id     Int
+  name           String       @db.VarChar(120)
+  type           String       @db.VarChar(40) // mall, food_court, hospital ...
+  location       String       @db.VarChar(200)
+  base_slot_rate Decimal?     @db.Decimal(10, 2) // used by ROI analytics later
+  status         RecordStatus @default(ACTIVE)
+
+  company          Company               @relation(fields: [company_id], references: [company_id])
+  policies         VenuePolicy[]
+  default_playlist DefaultPlaylistItem[]
+  display_nodes    DisplayNode[]
+
+  @@index([company_id])
+  @@map("venue")
+}
+
+model VenuePolicy {
+  policy_id Int        @id @default(autoincrement())
+  venue_id  Int
+  category  String     @db.VarChar(60) // same spelling as ad.category, e.g. fast_food
+  rule      PolicyRule
+
+  venue Venue @relation(fields: [venue_id], references: [venue_id], onDelete: Cascade)
+
+  @@unique([venue_id, category]) // one rule per category per venue
+  @@map("venue_policy")
+}
+
+model DefaultPlaylistItem {
+  item_id  Int @id @default(autoincrement())
+  venue_id Int
+  ad_id    Int
+  position Int // 1, 2, 3 ... play order (FR-2.7)
+
+  venue Venue @relation(fields: [venue_id], references: [venue_id], onDelete: Cascade)
+  ad    Ad    @relation(fields: [ad_id], references: [ad_id])
+
+  @@unique([venue_id, position])
+  @@map("default_playlist_item")
+}
+
+model DisplayNode {
+  node_id        String     @id @db.VarChar(20) // e.g. N-01, typed by the Admin
+  venue_id       Int
+  name           String     @db.VarChar(120)
+  api_key_hash   String     @db.VarChar(100) // node credential, hashed (SEC-4)
+  status         NodeStatus @default(OFFLINE)
+  last_sync_time DateTime?
+
+  venue       Venue       @relation(fields: [venue_id], references: [venue_id])
+  camera_zone CameraZone?
+
+  @@index([venue_id])
+  @@map("display_node")
+}
+
+model CameraZone {
+  zone_id             Int     @id @default(autoincrement())
+  node_id             String  @unique @db.VarChar(20) // one zone per node
+  // fractions of the frame, e.g. {"x":0.1,"y":0,"w":0.8,"h":1} (docs/contracts.md)
+  zone_area           Json
+  closeness_threshold Decimal @default(1.5) @db.Decimal(4, 2) // FR-4.4
+  max_family_size     Int     @default(6) // FR-4.5
+
+  node DisplayNode @relation(fields: [node_id], references: [node_id], onDelete: Cascade)
+
+  @@map("camera_zone")
+}
+
+// ---------- ads ----------
+
+model AdLibrary {
+  library_id Int    @id @default(autoincrement())
+  company_id Int
+  manager_id Int // Campaign Manager who owns the library
+  name       String @db.VarChar(120)
+
+  company Company @relation(fields: [company_id], references: [company_id])
+  manager User    @relation(fields: [manager_id], references: [user_id])
+  ads     Ad[]
+
+  @@index([company_id])
+  @@map("ad_library")
+}
+
+model Ad {
+  ad_id             Int          @id @default(autoincrement())
+  library_id        Int
+  title             String       @db.VarChar(120)
+  file_path         String       @db.VarChar(300) // path or URL in cloud storage
+  duration_sec      Int
+  category          String       @db.VarChar(60)
+  target_tag        TargetTag
+  importance_weight Int          @default(3) // 1 (low) to 10 (high), SRDS Definitions
+  status            RecordStatus @default(ACTIVE)
+
+  library          AdLibrary             @relation(fields: [library_id], references: [library_id])
+  default_playlist DefaultPlaylistItem[]
+
+  @@index([library_id])
+  @@map("ad")
+}
