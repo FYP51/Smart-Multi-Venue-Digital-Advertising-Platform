@@ -1,0 +1,116 @@
+{
+  "model": "MobileNetV2 (ImageNet weights)",
+  "dataset": "UTKFace, SRDS groups CHILD <13, TEEN 13-17, ADULT >=18",
+  "settings": {
+    "epochs": 6,
+    "img_size": 128,
+    "batch_size": 64,
+    "lr": 0.001,
+    "finetune_all": false,
+    "class_weights": {
+      "CHILD": 2.315,
+      "TEEN": 9.637,
+      "ADULT": 0.406
+    },
+    "device": "cpu",
+    "limit": null
+  },
+  "train_images_per_group": {
+    "ADULT": 13632,
+    "CHILD": 2389,
+    "TEEN": 574
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.7463,
+      "val_accuracy": 0.592,
+      "val_balanced_accuracy": 0.703,
+      "seconds": 353
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.6726,
+      "val_accuracy": 0.857,
+      "val_balanced_accuracy": 0.735,
+      "seconds": 292
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.6295,
+      "val_accuracy": 0.77,
+      "val_balanced_accuracy": 0.731,
+      "seconds": 282
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.6348,
+      "val_accuracy": 0.744,
+      "val_balanced_accuracy": 0.723,
+      "seconds": 260
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.6093,
+      "val_accuracy": 0.786,
+      "val_balanced_accuracy": 0.741,
+      "seconds": 263
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.6017,
+      "val_accuracy": 0.751,
+      "val_balanced_accuracy": 0.736,
+      "seconds": 259
+    }
+  ],
+  "test": {
+    "images": 3557,
+    "accuracy": 0.797,
+    "balanced_accuracy": 0.756,
+    "per_class": {
+      "CHILD": {
+        "images": 512,
+        "precision": 0.806,
+        "recall": 0.779,
+        "f1": 0.792
+      },
+      "TEEN": {
+        "images": 123,
+        "precision": 0.129,
+        "recall": 0.683,
+        "f1": 0.218
+      },
+      "ADULT": {
+        "images": 2922,
+        "precision": 0.975,
+        "recall": 0.805,
+        "f1": 0.882
+      }
+    },
+    "confusion_matrix": {
+      "rows_true_cols_predicted": [
+        "CHILD",
+        "TEEN",
+        "ADULT"
+      ],
+      "values": [
+        [
+          399,
+          79,
+          34
+        ],
+        [
+          12,
+          84,
+          27
+        ],
+        [
+          84,
+          486,
+          2352
+        ]
+      ]
+    }
+  }
+}
