@@ -117,9 +117,4 @@ One file per venue the node belongs to.
   for any camera resolution. M1 ignores every box whose center is outside this area.
 
 ---
-
-## Open point
-
-`docs/api-contract.md` (the future sync API) uses `"target": ["child", "family"]`, a
-list in lower case. The ERD and this file use one upper-case `target_tag`. Decide which
-one is final before the sync module (60%) and update the other file.
+```
