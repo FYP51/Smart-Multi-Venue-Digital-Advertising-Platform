@@ -49,8 +49,10 @@ async function main() {
     users.every((u) => u.password_hash.startsWith("$2") && u.password_hash !== SEED_PASSWORD));
   check("Seed password matches the stored hash",
     byName.admin ? await bcrypt.compare(SEED_PASSWORD, byName.admin.password_hash) : false);
-  check("New users start ACTIVE, unlocked, 0 failed attempts",
-    users.every((u) => u.status === "ACTIVE" && u.failed_attempts === 0 && u.locked_until === null));
+  // Only the 3 demo users: other users may be deactivated, deleted or locked on purpose (M6)
+  const demo = ["admin", "manager", "advertiser"].map((n) => byName[n]).filter(Boolean);
+  check("Demo users are ACTIVE and not locked",
+    demo.length === 3 && demo.every((u) => u.status === "ACTIVE" && (u.locked_until === null || u.locked_until < new Date())));
 
   // ---- venues and policy ----
   const hospital = await prisma.venue.findFirst({
