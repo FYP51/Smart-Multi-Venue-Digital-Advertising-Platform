@@ -44,3 +44,4 @@ Thumbs.db
 # UTKFace dataset - keep original images local
 ml/data/UTKFace/
 ml/data/UTKFace.tar.gz
+*.tflite
