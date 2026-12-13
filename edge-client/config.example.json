@@ -9,8 +9,12 @@
   "dwell_sample_interval_s": 2,
   "base_cooldown_s": 300,
   "camera_fallback_cycles": 2,
+  "person_confidence": 0.4,
   "family_closeness_factor": 1.5,
   "family_max_size": 6,
   "sync_interval_s": 120,
-  "debug_panel": true
+  "debug_panel": true,
+  "ads_file": "engine/sample_data/ads.json",
+  "policy_file": "engine/sample_data/policy_mall.json",
+  "db_file": "edge.db"
 }
