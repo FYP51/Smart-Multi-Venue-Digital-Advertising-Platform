@@ -1,0 +1,566 @@
+{
+  "teen_threshold": 0.65,
+  "chosen_by": "best macro-F1 on validation",
+  "validation": [
+    {
+      "threshold": null,
+      "accuracy": 0.786,
+      "balanced_accuracy": 0.741,
+      "macro_f1": 0.615,
+      "per_class": {
+        "CHILD": {
+          "precision": 0.77,
+          "recall": 0.744,
+          "f1": 0.757
+        },
+        "TEEN": {
+          "precision": 0.126,
+          "recall": 0.683,
+          "f1": 0.213
+        },
+        "ADULT": {
+          "precision": 0.972,
+          "recall": 0.797,
+          "f1": 0.876
+        }
+      },
+      "confusion": [
+        [
+          381,
+          89,
+          42
+        ],
+        [
+          15,
+          84,
+          24
+        ],
+        [
+          99,
+          493,
+          2329
+        ]
+      ]
+    },
+    {
+      "threshold": 0.35,
+      "accuracy": 0.699,
+      "balanced_accuracy": 0.713,
+      "macro_f1": 0.573,
+      "per_class": {
+        "CHILD": {
+          "precision": 0.793,
+          "recall": 0.711,
+          "f1": 0.75
+        },
+        "TEEN": {
+          "precision": 0.089,
+          "recall": 0.732,
+          "f1": 0.158
+        },
+        "ADULT": {
+          "precision": 0.974,
+          "recall": 0.695,
+          "f1": 0.811
+        }
+      },
+      "confusion": [
+        [
+          364,
+          114,
+          34
+        ],
+        [
+          13,
+          90,
+          20
+        ],
+        [
+          82,
+          809,
+          2030
+        ]
+      ]
+    },
+    {
+      "threshold": 0.4,
+      "accuracy": 0.74,
+      "balanced_accuracy": 0.725,
+      "macro_f1": 0.59,
+      "per_class": {
+        "CHILD": {
+          "precision": 0.766,
+          "recall": 0.734,
+          "f1": 0.75
+        },
+        "TEEN": {
+          "precision": 0.103,
+          "recall": 0.699,
+          "f1": 0.179
+        },
+        "ADULT": {
+          "precision": 0.973,
+          "recall": 0.742,
+          "f1": 0.842
+        }
+      },
+      "confusion": [
+        [
+          376,
+          97,
+          39
+        ],
+        [
+          16,
+          86,
+          21
+        ],
+        [
+          99,
+          654,
+          2168
+        ]
+      ]
+    },
+    {
+      "threshold": 0.45,
+      "accuracy": 0.78,
+      "balanced_accuracy": 0.742,
+      "macro_f1": 0.612,
+      "per_class": {
+        "CHILD": {
+          "precision": 0.75,
+          "recall": 0.754,
+          "f1": 0.752
+        },
+        "TEEN": {
+          "precision": 0.126,
+          "recall": 0.683,
+          "f1": 0.213
+        },
+        "ADULT": {
+          "precision": 0.971,
+          "recall": 0.789,
+          "f1": 0.87
+        }
+      },
+      "confusion": [
+        [
+          386,
+          79,
+          47
+        ],
+        [
+          16,
+          84,
+          23
+        ],
+        [
+          113,
+          504,
+          2304
+        ]
+      ]
+    },
+    {
+      "threshold": 0.5,
+      "accuracy": 0.814,
+      "balanced_accuracy": 0.75,
+      "macro_f1": 0.632,
+      "per_class": {
+        "CHILD": {
+          "precision": 0.74,
+          "recall": 0.773,
+          "f1": 0.756
+        },
+        "TEEN": {
+          "precision": 0.152,
+          "recall": 0.65,
+          "f1": 0.247
+        },
+        "ADULT": {
+          "precision": 0.97,
+          "recall": 0.828,
+          "f1": 0.893
+        }
+      },
+      "confusion": [
+        [
+          396,
+          67,
+          49
+        ],
+        [
+          16,
+          80,
+          27
+        ],
+        [
+          123,
+          379,
+          2419
+        ]
+      ]
+    },
+    {
+      "threshold": 0.55,
+      "accuracy": 0.837,
+      "balanced_accuracy": 0.742,
+      "macro_f1": 0.644,
+      "per_class": {
+        "CHILD": {
+          "precision": 0.728,
+          "recall": 0.793,
+          "f1": 0.759
+        },
+        "TEEN": {
+          "precision": 0.172,
+          "recall": 0.577,
+          "f1": 0.265
+        },
+        "ADULT": {
+          "precision": 0.968,
+          "recall": 0.856,
+          "f1": 0.908
+        }
+      },
+      "confusion": [
+        [
+          406,
+          55,
+          51
+        ],
+        [
+          19,
+          71,
+          33
+        ],
+        [
+          133,
+          287,
+          2501
+        ]
+      ]
+    },
+    {
+      "threshold": 0.6,
+      "accuracy": 0.859,
+      "balanced_accuracy": 0.743,
+      "macro_f1": 0.662,
+      "per_class": {
+        "CHILD": {
+          "precision": 0.72,
+          "recall": 0.812,
+          "f1": 0.763
+        },
+        "TEEN": {
+          "precision": 0.21,
+          "recall": 0.537,
+          "f1": 0.301
+        },
+        "ADULT": {
+          "precision": 0.965,
+          "recall": 0.88,
+          "f1": 0.921
+        }
+      },
+      "confusion": [
+        [
+          416,
+          41,
+          55
+        ],
+        [
+          20,
+          66,
+          37
+        ],
+        [
+          142,
+          208,
+          2571
+        ]
+      ]
+    },
+    {
+      "threshold": 0.65,
+      "accuracy": 0.87,
+      "balanced_accuracy": 0.721,
+      "macro_f1": 0.663,
+      "per_class": {
+        "CHILD": {
+          "precision": 0.704,
+          "recall": 0.828,
+          "f1": 0.761
+        },
+        "TEEN": {
+          "precision": 0.228,
+          "recall": 0.439,
+          "f1": 0.3
+        },
+        "ADULT": {
+          "precision": 0.963,
+          "recall": 0.896,
+          "f1": 0.928
+        }
+      },
+      "confusion": [
+        [
+          424,
+          32,
+          56
+        ],
+        [
+          25,
+          54,
+          44
+        ],
+        [
+          153,
+          151,
+          2617
+        ]
+      ]
+    },
+    {
+      "threshold": 0.7,
+      "accuracy": 0.879,
+      "balanced_accuracy": 0.679,
+      "macro_f1": 0.648,
+      "per_class": {
+        "CHILD": {
+          "precision": 0.687,
+          "recall": 0.84,
+          "f1": 0.756
+        },
+        "TEEN": {
+          "precision": 0.23,
+          "recall": 0.285,
+          "f1": 0.255
+        },
+        "ADULT": {
+          "precision": 0.958,
+          "recall": 0.911,
+          "f1": 0.934
+        }
+      },
+      "confusion": [
+        [
+          430,
+          22,
+          60
+        ],
+        [
+          31,
+          35,
+          57
+        ],
+        [
+          165,
+          95,
+          2661
+        ]
+      ]
+    },
+    {
+      "threshold": 0.75,
+      "accuracy": 0.889,
+      "balanced_accuracy": 0.663,
+      "macro_f1": 0.648,
+      "per_class": {
+        "CHILD": {
+          "precision": 0.675,
+          "recall": 0.844,
+          "f1": 0.75
+        },
+        "TEEN": {
+          "precision": 0.3,
+          "recall": 0.22,
+          "f1": 0.254
+        },
+        "ADULT": {
+          "precision": 0.956,
+          "recall": 0.925,
+          "f1": 0.94
+        }
+      },
+      "confusion": [
+        [
+          432,
+          17,
+          63
+        ],
+        [
+          35,
+          27,
+          61
+        ],
+        [
+          173,
+          46,
+          2702
+        ]
+      ]
+    },
+    {
+      "threshold": 0.8,
+      "accuracy": 0.892,
+      "balanced_accuracy": 0.65,
+      "macro_f1": 0.64,
+      "per_class": {
+        "CHILD": {
+          "precision": 0.668,
+          "recall": 0.848,
+          "f1": 0.747
+        },
+        "TEEN": {
+          "precision": 0.35,
+          "recall": 0.171,
+          "f1": 0.23
+        },
+        "ADULT": {
+          "precision": 0.954,
+          "recall": 0.93,
+          "f1": 0.942
+        }
+      },
+      "confusion": [
+        [
+          434,
+          12,
+          66
+        ],
+        [
+          38,
+          21,
+          64
+        ],
+        [
+          178,
+          27,
+          2716
+        ]
+      ]
+    },
+    {
+      "threshold": 0.85,
+      "accuracy": 0.891,
+      "balanced_accuracy": 0.625,
+      "macro_f1": 0.609,
+      "per_class": {
+        "CHILD": {
+          "precision": 0.661,
+          "recall": 0.854,
+          "f1": 0.745
+        },
+        "TEEN": {
+          "precision": 0.324,
+          "recall": 0.089,
+          "f1": 0.14
+        },
+        "ADULT": {
+          "precision": 0.951,
+          "recall": 0.932,
+          "f1": 0.942
+        }
+      },
+      "confusion": [
+        [
+          437,
+          7,
+          68
+        ],
+        [
+          41,
+          11,
+          71
+        ],
+        [
+          183,
+          16,
+          2722
+        ]
+      ]
+    },
+    {
+      "threshold": 0.9,
+      "accuracy": 0.892,
+      "balanced_accuracy": 0.613,
+      "macro_f1": 0.59,
+      "per_class": {
+        "CHILD": {
+          "precision": 0.653,
+          "recall": 0.857,
+          "f1": 0.742
+        },
+        "TEEN": {
+          "precision": 0.4,
+          "recall": 0.049,
+          "f1": 0.087
+        },
+        "ADULT": {
+          "precision": 0.951,
+          "recall": 0.934,
+          "f1": 0.942
+        }
+      },
+      "confusion": [
+        [
+          439,
+          2,
+          71
+        ],
+        [
+          46,
+          6,
+          71
+        ],
+        [
+          187,
+          7,
+          2727
+        ]
+      ]
+    }
+  ],
+  "test_with_threshold": {
+    "threshold": 0.65,
+    "accuracy": 0.876,
+    "balanced_accuracy": 0.709,
+    "macro_f1": 0.662,
+    "per_class": {
+      "CHILD": {
+        "precision": 0.734,
+        "recall": 0.834,
+        "f1": 0.781
+      },
+      "TEEN": {
+        "precision": 0.208,
+        "recall": 0.39,
+        "f1": 0.271
+      },
+      "ADULT": {
+        "precision": 0.963,
+        "recall": 0.904,
+        "f1": 0.933
+      }
+    },
+    "confusion": [
+      [
+        427,
+        32,
+        53
+      ],
+      [
+        26,
+        48,
+        49
+      ],
+      [
+        129,
+        151,
+        2642
+      ]
+    ]
+  }
+}
