@@ -50,7 +50,7 @@ def stratified_split(rows: list[dict], seed: int, train: float, val: float) -> N
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--src", default="ml/data/UTKFace", help="folder with the UTKFace images")
-    parser.add_argument("--out", default="ml/data/utkface_labels.csv", help="CSV file to write")
+    parser.add_argument("--out", default="ml/age_model/utkface_labels.csv", help="CSV file to write")
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--train", type=float, default=0.70)
     parser.add_argument("--val", type=float, default=0.15)
