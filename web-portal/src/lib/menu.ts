@@ -10,7 +10,7 @@ const MENUS: Record<Role, MenuItem[]> = {
     { label: "Users", href: "/admin/users", ready: true, module: "M6" },
     { label: "Companies", href: "/admin/companies", ready: true, module: "M6" },
     { label: "Audit log", href: "/admin/audit", ready: true, module: "M6" },
-    { label: "Venues & policies", href: "/admin/venues", ready: false, module: "M7" },
+    { label: "Venues & policies", href: "/admin/venues", ready: true, module: "M7" },
     { label: "Display nodes", href: "/admin/nodes", ready: false, module: "M7" },
   ],
   CM: [
