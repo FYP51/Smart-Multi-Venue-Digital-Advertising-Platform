@@ -117,4 +117,10 @@ One file per venue the node belongs to.
   for any camera resolution. M1 ignores every box whose center is outside this area.
 
 ---
-```
+
+## Decided
+
+`docs/api-contract.md` (the sync API, 60%) uses the same formats as this file and the
+database: one upper-case `target_tag` per ad, and integer `ad_id` / `venue_id`.
+Earlier drafts used a list of targets and text IDs such as `"A-07"`; those are no
+longer used.

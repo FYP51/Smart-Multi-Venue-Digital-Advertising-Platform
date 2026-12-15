@@ -44,3 +44,9 @@ Thumbs.db
 # UTKFace dataset - keep original images local
 ml/data/UTKFace/
 ml/data/UTKFace.tar.gz
+*.tflite
+
+# files from the portal's "Export for edge" zip (made per laptop, not source code)
+edge-client/ads.json
+edge-client/policy.json
+edge-client/EXPORT_README.txt

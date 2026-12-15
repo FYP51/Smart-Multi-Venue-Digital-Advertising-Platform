@@ -3,6 +3,14 @@
 All edge calls send header `Authorization: Bearer <node token>`.
 Edge nodes always start the connection (SRDS 3.3.4).
 
+Field names and value formats are the same as in the database (ERD, SRDS Figure 5.4)
+and in `docs/contracts.md`:
+- IDs (`ad_id`, `venue_id`) are integers, the database primary keys. Only `node_id`
+  is text (e.g. `"N-01"`), because the Administrator types it.
+- Each ad has exactly one `target_tag`: `"CHILD"`, `"TEEN"`, `"ADULT"` or `"FAMILY"`.
+- Age groups are upper case everywhere: `"CHILD"`, `"TEEN"`, `"ADULT"`.
+- Times are UTC, ISO 8601, ending in `Z`.
+
 | Endpoint | Method | Purpose |
 |---|---|---|
 | `/api/edge/auth` | POST | Node exchanges `node_id` + `api_key` for a token |
@@ -21,11 +29,11 @@ Edge nodes always start the connection (SRDS 3.3.4).
       "family_groups": 1, "people_in_families": 2 }
   ],
   "playback": [
-    { "local_id": 55, "ad_id": "A-07",
+    { "local_id": 55, "ad_id": 7,
       "start": "2026-12-03T10:00:01Z", "end": "2026-12-03T10:00:16Z" }
   ],
   "dwell": [
-    { "playback_local_id": 55, "group": "adult", "viewers": 2,
+    { "playback_local_id": 55, "group": "ADULT", "viewers": 2,
       "avg_dwell_s": 9.5, "avg_attention_s": 6.0, "attention_rate": 0.63 }
   ],
   "telemetry": [
@@ -40,14 +48,24 @@ The edge marks rows as synced only after `accepted: true`.
 ## GET /api/edge/config
 ```json
 {
-  "venue_id": "V-01",
+  "venue_id": 2,
   "cycle_seconds": 60,
-  "banned_categories": ["fast_food"],
-  "camera_zone": { "x": 0.1, "y": 0.0, "w": 0.8, "h": 1.0 },
-  "default_playlist": ["A-01", "A-02"],
+  "banned_categories": ["fast_food", "energy_drink"],
+  "default_playlist": [5, 6],
+  "camera_zone": {
+    "zone_area": { "x": 0.1, "y": 0.0, "w": 0.8, "h": 1.0 },
+    "closeness_threshold": 1.5,
+    "max_family_size": 6
+  },
   "ads": [
-    { "ad_id": "A-07", "url": "https://…/a07.mp4", "category": "toys",
-      "target": ["CHILD", "FAMILY"], "importance_weight": 8, "duration_s": 15 }
+    { "ad_id": 7, "title": "Mega Burger Deal", "url": "https://…/mega_burger.mp4",
+      "duration_sec": 15, "category": "fast_food", "target_tag": "FAMILY",
+      "importance_weight": 6 }
   ]
 }
 ```
+- `url` is where the edge downloads the video. After downloading it to
+  `edge-client/ads_cache/`, the edge writes the local path as `file` in its
+  `ads.json` (`docs/contracts.md` section 3).
+- `default_playlist` and `ads` follow the same rules as `policy.json` and `ads.json`
+  in `docs/contracts.md`. Only ads with status `ACTIVE` are sent.

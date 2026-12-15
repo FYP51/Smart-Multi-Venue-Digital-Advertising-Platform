@@ -72,7 +72,8 @@ def main():
     zone = parse_zone(args.zone)
 
     print("Loading YOLOv8 ...")
-    detector = PersonDetector(model_path=str(HERE / "yolov8n.pt"), zone=zone)
+    detector = PersonDetector(model_path=str(HERE / "yolov8n.pt"), zone=zone,
+                              confidence=config.get("person_confidence", 0.4))
     capture = AudienceCapture(
         OpenCVCamera(config.get("camera_index", 0)),
         detector,

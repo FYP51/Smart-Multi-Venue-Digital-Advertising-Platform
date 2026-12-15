@@ -43,3 +43,6 @@ next-env.d.ts
 
 # prisma client (made by `npx prisma generate`)
 /src/generated/
+
+# M8: uploaded ad videos when STORAGE_DRIVER=local
+/storage/

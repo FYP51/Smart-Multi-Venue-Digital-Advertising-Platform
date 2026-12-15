@@ -49,8 +49,10 @@ async function main() {
     users.every((u) => u.password_hash.startsWith("$2") && u.password_hash !== SEED_PASSWORD));
   check("Seed password matches the stored hash",
     byName.admin ? await bcrypt.compare(SEED_PASSWORD, byName.admin.password_hash) : false);
-  check("New users start ACTIVE, unlocked, 0 failed attempts",
-    users.every((u) => u.status === "ACTIVE" && u.failed_attempts === 0 && u.locked_until === null));
+  // Only the 3 demo users: other users may be deactivated, deleted or locked on purpose (M6)
+  const demo = ["admin", "manager", "advertiser"].map((n) => byName[n]).filter(Boolean);
+  check("Demo users are ACTIVE and not locked",
+    demo.length === 3 && demo.every((u) => u.status === "ACTIVE" && (u.locked_until === null || u.locked_until < new Date())));
 
   // ---- venues and policy ----
   const hospital = await prisma.venue.findFirst({
@@ -68,14 +70,20 @@ async function main() {
   // ---- display nodes ----
   const nodes = await prisma.displayNode.findMany({ include: { camera_zone: true } });
   check("Display nodes N-01 and N-02 exist", ["N-01", "N-02"].every((id) => nodes.some((n) => n.node_id === id)));
-  check("Every node has a camera zone (threshold 1.5, max family 6)",
-    nodes.every((n) => n.camera_zone && Number(n.camera_zone.closeness_threshold) === 1.5 &&
-      n.camera_zone.max_family_size === 6));
+  // Admins may change a zone in the portal (M7), so only the allowed ranges are checked
+  check("Every node has a camera zone (closeness 0.5-5, max family 2-10)",
+    nodes.every((n) => n.camera_zone &&
+      Number(n.camera_zone.closeness_threshold) >= 0.5 && Number(n.camera_zone.closeness_threshold) <= 5 &&
+      n.camera_zone.max_family_size >= 2 && n.camera_zone.max_family_size <= 10));
   check("Node API keys are hashed", nodes.every((n) => n.api_key_hash.startsWith("$2")));
 
   // ---- ads ----
   const ads = await prisma.ad.findMany();
-  check("8 sample ads exist", ads.length === 8, `${ads.length}`);
+  // Campaign Managers upload more ads (M8), so the 8 seed ads must be there, not exactly 8 ads
+  const seedTitles = ["ToyLand 50% Off", "Fruity Juice Box", "PixelPlay Gaming Zone", "Stride Sneakers",
+    "Easy Home Loans", "Fun Park Family Pass", "Mega Burger Deal", "Volt Energy Drink"];
+  const missingSeed = seedTitles.filter((t) => !ads.some((a) => a.title === t));
+  check("The 8 sample ads exist", missingSeed.length === 0, missingSeed.join(", ") || `${ads.length} ads in total`);
   check("importance_weight is between 1 and 10", ads.every((a) => a.importance_weight >= 1 && a.importance_weight <= 10));
   check("Every target tag is used (CHILD, TEEN, ADULT, FAMILY)",
     ["CHILD", "TEEN", "ADULT", "FAMILY"].every((t) => ads.some((a) => a.target_tag === t)));

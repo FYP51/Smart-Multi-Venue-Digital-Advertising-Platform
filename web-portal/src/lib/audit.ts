@@ -17,7 +17,24 @@ export type AuditAction =
   | "USER_DEACTIVATED"
   | "USER_DELETED"
   | "USER_UNLOCKED"
-  | "COMPANY_CREATED";
+  | "COMPANY_CREATED"
+  // M7: venues, policies, display nodes
+  | "VENUE_CREATED"
+  | "VENUE_UPDATED"
+  | "VENUE_ACTIVATED"
+  | "VENUE_DEACTIVATED"
+  | "VENUE_DELETED"
+  | "VENUE_POLICY_UPDATED"
+  | "DEFAULT_PLAYLIST_UPDATED"
+  | "NODE_CREATED"
+  | "NODE_UPDATED"
+  | "NODE_KEY_REGENERATED"
+  | "NODE_REMOVED"
+  // M8: ad library
+  | "AD_UPLOADED"
+  | "AD_UPDATED"
+  | "AD_DELETED"
+  | "EDGE_EXPORT";
 
 /** userId is who did it (or who it happened to); null when unknown, e.g. a wrong username. */
 export async function logAudit(userId: number | null, action: AuditAction, details?: string) {

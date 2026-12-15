@@ -1,0 +1,10 @@
+{
+  "venue_id": 2,
+  "banned_categories": ["fast_food", "energy_drink"],
+  "default_playlist": [5, 6],
+  "camera_zone": {
+    "zone_area": { "x": 0.1, "y": 0.0, "w": 0.8, "h": 1.0 },
+    "closeness_threshold": 1.5,
+    "max_family_size": 6
+  }
+}

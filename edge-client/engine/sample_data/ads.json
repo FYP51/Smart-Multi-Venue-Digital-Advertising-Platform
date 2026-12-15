@@ -1,0 +1,10 @@
+[
+  { "ad_id": 1, "title": "ToyLand 50% Off",       "file": "ads_cache/toyland.mp4",         "duration_sec": 15, "category": "toys",          "target_tag": "CHILD",  "importance_weight": 8 },
+  { "ad_id": 2, "title": "Fruity Juice Box",      "file": "ads_cache/fruity_juice.mp4",    "duration_sec": 15, "category": "beverages",     "target_tag": "CHILD",  "importance_weight": 4 },
+  { "ad_id": 3, "title": "PixelPlay Gaming Zone", "file": "ads_cache/pixelplay.mp4",       "duration_sec": 15, "category": "gaming",        "target_tag": "TEEN",   "importance_weight": 8 },
+  { "ad_id": 4, "title": "Stride Sneakers",       "file": "ads_cache/stride_sneakers.mp4", "duration_sec": 15, "category": "fashion",       "target_tag": "TEEN",   "importance_weight": 6 },
+  { "ad_id": 5, "title": "Easy Home Loans",       "file": "ads_cache/easy_loans.mp4",      "duration_sec": 15, "category": "banking",       "target_tag": "ADULT",  "importance_weight": 10 },
+  { "ad_id": 6, "title": "Fun Park Family Pass",  "file": "ads_cache/fun_park.mp4",        "duration_sec": 15, "category": "entertainment", "target_tag": "FAMILY", "importance_weight": 8 },
+  { "ad_id": 7, "title": "Mega Burger Deal",      "file": "ads_cache/mega_burger.mp4",     "duration_sec": 15, "category": "fast_food",     "target_tag": "FAMILY", "importance_weight": 6 },
+  { "ad_id": 8, "title": "Volt Energy Drink",     "file": "ads_cache/volt_energy.mp4",     "duration_sec": 15, "category": "energy_drink",  "target_tag": "TEEN",   "importance_weight": 4 }
+]
