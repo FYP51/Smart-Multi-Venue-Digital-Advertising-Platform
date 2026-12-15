@@ -17,7 +17,9 @@ Run from edge-client/ with the venv active:
     python main.py --dry-run --no-camera --speed 0.1 --cycles 4    no VLC, no camera, 10x faster
 Stop with Ctrl + C. See what was logged:  python -m storage.logger
 
-Until M2 is ready every person is counted as ADULT (docs/contracts.md).
+Age groups and families (M2): when models/age_model.pt and models/blaze_face_short_range.tflite
+are there, every person gets CHILD / TEEN / ADULT from their face and families are found.
+Without them every person is counted as ADULT and families as 0 (docs/contracts.md).
 """
 from __future__ import annotations
 
@@ -43,6 +45,12 @@ DEFAULTS = {
     "base_cooldown_s": 300,
     "camera_fallback_cycles": 2,
     "person_confidence": 0.4,
+    "age_model": "models/age_model.pt",
+    "face_model": "models/blaze_face_short_range.tflite",
+    "teen_threshold": None,  # from ml/age_model/results/teen_threshold.json; None = plain argmax
+    "no_face_group": "ADULT",  # group for a person whose face is not visible
+    "family_closeness_factor": 1.5,  # used only when policy.json has no camera_zone
+    "family_max_size": 6,
     "ads_file": "engine/sample_data/ads.json",
     "policy_file": "engine/sample_data/policy_mall.json",
     "db_file": "edge.db",
@@ -95,11 +103,45 @@ class ShowingAudience:
         return self.capture.snapshot(on_frame=self.viewer)
 
 
+def family_settings(config: dict, policy: dict) -> tuple[float, int]:
+    """FR-4.4/4.5: the node's camera zone from the portal wins over config.json."""
+    cz = policy.get("camera_zone") or {}
+    return (float(cz.get("closeness_threshold", config["family_closeness_factor"])),
+            int(cz.get("max_family_size", config["family_max_size"])))
+
+
+def m2_hooks(config: dict, policy: dict) -> tuple:
+    """(classify, find_families, description) for AudienceCapture.
+
+    Uses the real M2 models when both files exist, else the placeholders, so the node
+    always runs (a missing model is written to the log, not a crash).
+    """
+    from capture.capture import classify_all_adult, no_families
+    age_path, face_path = EDGE_DIR / config["age_model"], EDGE_DIR / config["face_model"]
+    missing = [str(p.relative_to(EDGE_DIR)) for p in (age_path, face_path) if not p.exists()]
+    if missing:
+        return classify_all_adult, no_families, f"M2 off (missing {', '.join(missing)}): everyone ADULT, no families"
+
+    from classify.age_classifier import AgeClassifier, make_classify_hook
+    from classify.face_detector import FaceFinder
+    from classify.family import make_family_hook
+    ages = AgeClassifier(age_path, teen_threshold=config.get("teen_threshold"))
+    classify = make_classify_hook(FaceFinder(face_path), ages, no_face_group=config["no_face_group"])
+    closeness, max_size = family_settings(config, policy)
+    threshold = config.get("teen_threshold")
+    return (classify, make_family_hook(closeness, max_size),
+            f"M2 on: age model{f' (TEEN threshold {threshold})' if threshold else ''}, "
+            f"families closeness {closeness} max {max_size}")
+
+
 def camera_audience(config: dict, policy: dict, show: bool = False):
-    """The real M1 pipeline: webcam + YOLOv8, zone from the venue policy."""
+    """The real M1 + M2 pipeline: webcam + YOLOv8 + faces/age + families, zone from the venue policy."""
     from capture.capture import AudienceCapture, OpenCVCamera
     from capture.detector import PersonDetector
 
+    classify, families, about = m2_hooks(config, policy)
+    print(about)
+    log.info(about)
     zone = (policy.get("camera_zone") or {}).get("zone_area")
     detector = PersonDetector(model_path=str(EDGE_DIR / "yolov8n.pt"),
                               confidence=config["person_confidence"], zone=zone)
@@ -109,6 +151,8 @@ def camera_audience(config: dict, policy: dict, show: bool = False):
         frames=config["snapshot_frames"],
         interval_s=config["snapshot_interval_s"],
         fallback_cycles=config["camera_fallback_cycles"],
+        classify=classify,
+        find_families=families,
     )
     if not show:
         return capture
@@ -260,7 +304,7 @@ def main(argv=None) -> int:
           f"cycle {config['cycle_seconds']} s | {'fake audience' if args.no_camera else 'camera'} | "
           f"{'dry run' if args.dry_run else 'VLC'}")
     if not args.no_camera:
-        print("Loading YOLOv8 ...")
+        print("Loading YOLOv8 and the M2 models ...")
     audience = FakeAudience() if args.no_camera else camera_audience(config, policy, show=args.show_camera)
 
     EdgeNode(config, ads, policy, player, audience, edge_log, engine).run(args.cycles)

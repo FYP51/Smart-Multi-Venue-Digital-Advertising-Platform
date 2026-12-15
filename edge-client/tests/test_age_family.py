@@ -137,3 +137,45 @@ class TestClassifier:
     def test_hook_rejects_a_bad_default(self):
         with pytest.raises(ValueError):
             make_classify_hook(None, None, no_face_group="BABY")
+
+
+# ------------------------------------------------------------- Day 6: main.py integration
+class TestMainIntegration:
+    BASE = {"age_model": "models/age_model.pt", "face_model": "models/blaze_face_short_range.tflite",
+            "teen_threshold": None, "no_face_group": "ADULT",
+            "family_closeness_factor": 1.5, "family_max_size": 6}
+
+    def test_zone_from_portal_wins_over_config(self):
+        import main
+        policy = {"camera_zone": {"closeness_threshold": 2.0, "max_family_size": 4}}
+        assert main.family_settings(self.BASE, policy) == (2.0, 4)
+
+    def test_config_used_when_policy_has_no_zone(self):
+        import main
+        assert main.family_settings({**self.BASE, "family_max_size": 5}, {}) == (1.5, 5)
+
+    def test_missing_model_falls_back_to_placeholders(self):
+        import main
+        from capture.capture import classify_all_adult, no_families
+        cfg = {**self.BASE, "age_model": "models/not_there.pt"}
+        classify, families, about = main.m2_hooks(cfg, {})
+        assert classify is classify_all_adult and families is no_families
+        assert "M2 off" in about and "not_there.pt" in about
+
+    def test_real_hooks_when_both_models_exist(self, tiny_model, monkeypatch):
+        import main
+        import classify.face_detector as fd
+        monkeypatch.setattr(fd.FaceFinder, "__init__", lambda self, *a, **k: None)  # no MediaPipe needed
+        monkeypatch.setattr(fd.FaceFinder, "add_faces",
+                            lambda self, frame, persons: [p.__setitem__("face", None) for p in persons])
+        face = main.EDGE_DIR / self.BASE["face_model"]
+        if not face.exists():
+            pytest.skip("face model not downloaded")
+        cfg = {**self.BASE, "age_model": str(tiny_model), "teen_threshold": 0.6, "no_face_group": "TEEN"}
+        policy = {"camera_zone": {"closeness_threshold": 1.5, "max_family_size": 6}}
+        classify, families, about = main.m2_hooks(cfg, policy)
+        assert "M2 on" in about and "0.6" in about
+        persons = [person(0, None), person(120, None)]
+        classify(np.zeros((480, 640, 3), np.uint8), persons)
+        assert [p["group"] for p in persons] == ["TEEN", "TEEN"]  # no face -> no_face_group
+        assert families(persons) == (0, 0)  # teens only: not a family
